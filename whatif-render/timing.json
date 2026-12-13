@@ -1,0 +1,505 @@
+{
+ "w01": {
+  "dur": 33.168,
+  "speed": 1.0,
+  "lines": [
+   [
+    0.25,
+    2.388,
+    "What if you just stopped sleeping? Starting tonight."
+   ],
+   [
+    2.958,
+    2.523,
+    "Hour sixteen. You're fine. A little cranky."
+   ],
+   [
+    5.801,
+    4.97,
+    "Hour twenty four. Your brain works about as well as someone over the legal driving limit."
+   ],
+   [
+    11.091,
+    5.853,
+    "Day two. Your brain starts taking microsleeps. Tiny naps, a few seconds long, without asking you."
+   ],
+   [
+    17.265,
+    2.596,
+    "Day three. You might start seeing things that aren't there."
+   ],
+   [
+    20.181,
+    6.379,
+    "The record? Back in the sixties, a seventeen year old named Randy Gardner stayed awake for eleven straight days."
+   ],
+   [
+    26.88,
+    1.905,
+    "Then he slept for about fourteen hours."
+   ],
+   [
+    29.105,
+    2.762,
+    "So yeah. Go to bed. Follow for more what ifs."
+   ]
+  ]
+ },
+ "w02": {
+  "dur": 32.449,
+  "speed": 1.0,
+  "lines": [
+   [
+    0.25,
+    3.141,
+    "What if the Earth stopped spinning? Not slowly. Instantly."
+   ],
+   [
+    3.711,
+    3.811,
+    "At the equator, the ground is moving about a thousand miles an hour."
+   ],
+   [
+    7.842,
+    1.514,
+    "The planet stops. You don't."
+   ],
+   [
+    9.675,
+    5.76,
+    "Everything that isn't bolted to bedrock keeps flying east. People, cars, buildings, the ocean."
+   ],
+   [
+    15.756,
+    6.745,
+    "When the dust settles, the oceans pour toward the poles, and one giant continent rises around the middle of the planet."
+   ],
+   [
+    22.821,
+    4.333,
+    "And one day lasts a whole year. Six months of sunlight. Six months of night."
+   ],
+   [
+    27.474,
+    3.675,
+    "Good news? It's basically impossible. Follow for more what ifs."
+   ]
+  ]
+ },
+ "w03": {
+  "dur": 32.143,
+  "speed": 1.0,
+  "lines": [
+   [
+    0.25,
+    2.787,
+    "What if you dug a hole straight through the Earth, and jumped in?"
+   ],
+   [
+    3.357,
+    2.58,
+    "You'd fall almost four thousand miles to the center."
+   ],
+   [
+    6.257,
+    6.738,
+    "On the way down, it gets hot. The core is over nine thousand degrees Fahrenheit. Close to the surface of the sun."
+   ],
+   [
+    13.316,
+    2.951,
+    "But say you survive. Ignore the heat. Ignore the air."
+   ],
+   [
+    16.587,
+    3.577,
+    "You'd blow through the center at over seventeen thousand miles an hour."
+   ],
+   [
+    20.484,
+    5.514,
+    "Then you'd slow down, and pop out on the other side of the world, about forty minutes after you jumped."
+   ],
+   [
+    26.318,
+    4.525,
+    "And if nobody grabs you? You fall back in. Forever. Follow for more what ifs."
+   ]
+  ]
+ },
+ "w04": {
+  "dur": 39.488,
+  "speed": 1.0,
+  "voice": "af_bella",
+  "lines": [
+   [
+    0.3,
+    3.623,
+    "What if you never showered again? Not once. Ever."
+   ],
+   [
+    4.38,
+    3.537,
+    "Day one. Honestly? Nobody notices."
+   ],
+   [
+    8.4,
+    7.299,
+    "Day three. Your hair gets greasy... and the bacteria on your skin start feasting on your sweat. That's the smell."
+   ],
+   [
+    16.315,
+    4.082,
+    "Week two. People start sitting a little further away from you on the bus."
+   ],
+   [
+    21.044,
+    9.145,
+    "Month two. Dead skin, oil and grime can build into dark, crusty patches. Doctors actually have a name for it. Dermatitis neglecta."
+   ],
+   [
+    30.884,
+    2.677,
+    "The good news? You probably won't die."
+   ],
+   [
+    34.132,
+    3.956,
+    "The bad news? You'll die alone. Follow for more what ifs."
+   ]
+  ]
+ },
+ "w05": {
+  "dur": 38.984,
+  "speed": 0.97,
+  "voice": "bf_emma",
+  "lines": [
+   [
+    0.3,
+    4.097,
+    "What if the Moon just vanished? Tonight. Gone."
+   ],
+   [
+    4.964,
+    3.725,
+    "The first thing you'd notice? Nights get a lot darker."
+   ],
+   [
+    9.362,
+    3.898,
+    "The tides would shrink, because only the Sun would be pulling on the oceans."
+   ],
+   [
+    13.748,
+    5.255,
+    "And a lot of sea life runs on the Moon's schedule. Some corals only spawn after a full moon."
+   ],
+   [
+    19.678,
+    8.411,
+    "Many scientists think the Moon keeps Earth's tilt steady. Without it, over millions of years, the tilt could wobble... and so could the seasons."
+   ],
+   [
+    28.625,
+    4.24,
+    "Oh, and eclipses? Gone. Forever."
+   ],
+   [
+    33.4,
+    4.184,
+    "So next time you see the Moon, say thanks. Follow for more what ifs."
+   ]
+  ]
+ },
+ "w06": {
+  "dur": 38.623,
+  "speed": 0.98,
+  "voice": "am_michael",
+  "lines": [
+   [
+    0.3,
+    3.266,
+    "What if you fell into a black hole? Feet first."
+   ],
+   [
+    4.188,
+    4.962,
+    "Near a small black hole, gravity pulls way harder on your feet than on your head."
+   ],
+   [
+    9.609,
+    4.825,
+    "So you get stretched, like spaghetti. Scientists literally call it spaghettification."
+   ],
+   [
+    14.961,
+    6.026,
+    "But a giant black hole is different. You could cross the edge... and feel nothing at all."
+   ],
+   [
+    21.444,
+    6.515,
+    "A friend watching from far away would see you slow down, turn red, and fade. Frozen at the edge."
+   ],
+   [
+    28.441,
+    3.604,
+    "For you, there's no way back. Not even light escapes."
+   ],
+   [
+    32.511,
+    4.713,
+    "Either way? Terrible vacation. Follow for more what ifs."
+   ]
+  ]
+ },
+ "w07": {
+  "dur": 27.243,
+  "speed": 1.0,
+  "lines": [
+   [
+    0.25,
+    2.391,
+    "What if you got thrown into space without a suit?"
+   ],
+   [
+    2.961,
+    2.696,
+    "First, you would not explode. Movies lied to you."
+   ],
+   [
+    5.976,
+    4.063,
+    "But hold your breath and your lungs could rupture. So breathe out. Fast."
+   ],
+   [
+    10.359,
+    4.456,
+    "The saliva on your tongue starts to boil, and your skin swells up like a balloon."
+   ],
+   [
+    15.136,
+    2.318,
+    "After about fifteen seconds, you pass out."
+   ],
+   [
+    17.774,
+    4.508,
+    "Get back to air pressure within about a minute and a half, and you might actually survive."
+   ],
+   [
+    22.602,
+    3.341,
+    "After that? You're space decor. Follow for more what ifs."
+   ]
+  ]
+ },
+ "w08": {
+  "dur": 30.256,
+  "speed": 1.0,
+  "lines": [
+   [
+    0.25,
+    1.596,
+    "What if the Sun just disappeared?"
+   ],
+   [
+    2.166,
+    4.447,
+    "For eight minutes, you'd have no idea. That's how long sunlight takes to reach us."
+   ],
+   [
+    6.933,
+    3.207,
+    "Then the sky goes black, and the Moon goes dark right after."
+   ],
+   [
+    10.46,
+    4.174,
+    "Earth's orbit breaks, and the planet flies off in a straight line into space."
+   ],
+   [
+    14.954,
+    4.25,
+    "Within about a week, the average temperature could drop below zero Fahrenheit."
+   ],
+   [
+    19.524,
+    5.412,
+    "The oceans freeze on top, but deep down, near volcanic vents, some life could keep going."
+   ],
+   [
+    25.256,
+    3.7,
+    "So yes, it's cold. Bring a jacket. Follow for more what ifs."
+   ]
+  ]
+ },
+ "w09": {
+  "dur": 31.715,
+  "speed": 1.0,
+  "lines": [
+   [
+    0.25,
+    2.347,
+    "What if you dove to the deepest point of the ocean?"
+   ],
+   [
+    2.917,
+    3.23,
+    "The Challenger Deep. About thirty six thousand feet down."
+   ],
+   [
+    6.466,
+    4.455,
+    "Drop Mount Everest in there, and its peak would still be more than a mile underwater."
+   ],
+   [
+    11.241,
+    3.955,
+    "Past about three thousand feet, sunlight is gone. Total darkness."
+   ],
+   [
+    15.516,
+    6.453,
+    "At the bottom, the pressure is over a thousand times what you feel right now. About eight tons on every square inch."
+   ],
+   [
+    22.289,
+    4.585,
+    "Only a handful of people have ever been down there, in submarines built like tanks."
+   ],
+   [
+    27.194,
+    3.221,
+    "Without one? You'd be a pancake. Follow for more what ifs."
+   ]
+  ]
+ },
+ "m01": {
+  "dur": 39.988,
+  "speed": 1.04,
+  "voice": "am_michael",
+  "lines": [
+   [
+    0.15,
+    5.754,
+    "Flick a penny off the top of the Empire State Building, and it starts falling faster and faster."
+   ],
+   [
+    6.194,
+    5.912,
+    "But a penny is flat and light, so it flips and tumbles, and the air pushes back on every side."
+   ],
+   [
+    12.33,
+    6.192,
+    "So after about fifty feet, it stops speeding up, somewhere between thirty and fifty miles an hour."
+   ],
+   [
+    18.871,
+    3.791,
+    "That's its top speed, even with hundreds of feet left to fall."
+   ],
+   [
+    22.9,
+    5.949,
+    "So when it finally hits the sidewalk, it just bounces, and if it hits someone, it stings like a flick."
+   ],
+   [
+    29.156,
+    4.848,
+    "And the wind blowing up the side of the building can even push it back onto a ledge."
+   ],
+   [
+    34.295,
+    5.093,
+    "But security will still stop you before you flick a penny off the Empire State Building."
+   ]
+  ]
+ },
+ "m02": {
+  "dur": 33.077,
+  "speed": 1.04,
+  "voice": "am_michael",
+  "lines": [
+   [
+    0.15,
+    3.91,
+    "Open the airlock without a suit, and your body does not explode."
+   ],
+   [
+    4.299,
+    4.206,
+    "But the air in your lungs rushes out, so if you hold your breath, they can tear."
+   ],
+   [
+    8.819,
+    5.741,
+    "So you breathe out, and the water on your tongue starts to boil, because nothing is pressing down on it."
+   ],
+   [
+    14.894,
+    3.475,
+    "Your skin swells up, but it's tough enough to hold you together."
+   ],
+   [
+    18.726,
+    5.087,
+    "About fifteen seconds in, your brain runs out of oxygen, and you black out."
+   ],
+   [
+    24.111,
+    4.618,
+    "But get pulled back into air within about ninety seconds, and you could survive."
+   ],
+   [
+    28.998,
+    3.479,
+    "So next time, put the suit on before you open the airlock."
+   ]
+  ]
+ },
+ "m03": {
+  "dur": 35.269,
+  "speed": 1.04,
+  "voice": "am_michael",
+  "lines": [
+   [
+    0.15,
+    6.815,
+    "Press your hand on a submarine window at the bottom of the ocean, and eight tons push back on every square inch."
+   ],
+   [
+    7.298,
+    4.491,
+    "That's because you're about thirty six thousand feet down, in the Challenger Deep."
+   ],
+   [
+    12.027,
+    4.946,
+    "Drop Mount Everest in here, and its peak would still sit more than a mile underwater."
+   ],
+   [
+    17.232,
+    4.351,
+    "Sunlight gave up three thousand feet ago, so out there it's pitch black."
+   ],
+   [
+    21.929,
+    5.543,
+    "So your window is a thick cone of acrylic, and all that pressure squeezes it tighter into its seat."
+   ],
+   [
+    27.713,
+    3.705,
+    "But one crack, and the ocean gets in faster than you can blink."
+   ],
+   [
+    31.667,
+    3.002,
+    "So don't knock. Just press your hand on the window."
+   ]
+  ]
+ }
+}
