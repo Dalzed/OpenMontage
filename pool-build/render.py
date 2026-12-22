@@ -1,6 +1,10 @@
 import sys,time,os; H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 exec(open(H+'/scene.py',encoding='utf-8').read())
 mode,res,spp,out=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
+if os.environ.get('TEX'):   # keep video memory low: big maps down to 2k, except the ground close to the lens
+    for im in bpy.data.images:
+        if im.is_float or im.size[0]<=int(os.environ['TEX']) or any(k in im.filepath for k in('brown_mud_dry','farm_soil','rough_concrete')): continue
+        im.scale(int(os.environ['TEX']),max(1,im.size[1]*int(os.environ['TEX'])//im.size[0])); im.update(); print('scaled',im.name,im.size[:])
 setup(res,spp); os.makedirs(out,exist_ok=True); sc.cycles.use_adaptive_sampling=False; sc.cycles.denoising_prefilter='FAST'
 if os.environ.get('GPU'):
     p=bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type='OPTIX'; p.get_devices()
