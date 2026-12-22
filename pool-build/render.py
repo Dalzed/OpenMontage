@@ -1,4 +1,4 @@
-import sys,time,os; H='/tmp/pool'; sys.path.insert(0,H)
+import sys,time,os; H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 exec(open(H+'/scene.py',encoding='utf-8').read())
 mode,res,spp,out=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
 setup(res,spp); os.makedirs(out,exist_ok=True); sc.cycles.use_adaptive_sampling=False; sc.cycles.denoising_prefilter='FAST'

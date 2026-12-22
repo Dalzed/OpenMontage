@@ -23,6 +23,6 @@ if __name__=='__main__':
     with P(10) as p:
         for r in list(p.map(model,M))+list(p.map(tex,TX))+list(p.map(hdr,H)): jobs+=r
         list(p.map(lambda a:get(*a),jobs))
-    for k in('diff','rough'):
+    for k in('diff','rough','disp'):
         if not os.path.exists(f'{A}/tex/fabric_pattern_05_{k}.jpg'): shutil.copy(f'{A}/tex/white_stucco_{k}.jpg',f'{A}/tex/fabric_pattern_05_{k}.jpg')
     print('assets ok',len(jobs))

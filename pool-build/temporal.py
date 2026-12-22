@@ -1,6 +1,6 @@
 """motion-compensated temporal filter: warp +-2 neighbours onto each frame, average where they agree"""
 import cv2,numpy as np,os,sys,functools
-a,b=int(sys.argv[1]),int(sys.argv[2]); S='/tmp/pool/fin';O='/tmp/pool/tf'; os.makedirs(O,exist_ok=True); cv2.setNumThreads(1)
+a,b=int(sys.argv[1]),int(sys.argv[2]); S,O=sys.argv[3],sys.argv[4]; os.makedirs(O,exist_ok=True); cv2.setNumThreads(1)
 @functools.lru_cache(8)
 def L(i):
     p=f'{S}/{i:04d}.png'; im=cv2.imread(p) if os.path.exists(p) else None
