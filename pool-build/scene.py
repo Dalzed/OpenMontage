@@ -16,8 +16,8 @@ def lerp(a,b,p): return a+(b-a)*p
 def S(t,a,b): return float(ease((t-a)/(b-a)))
 def floorz(y): return np.interp(y,[PY0,-1.5,1.5,PY1],[-1.95,-1.8,-1.25,-1.2])
 # ================= MATERIALS
-def m_soil():
-    s=NT('soil'); p=s.pos(); z=s.sep(p)[2]
+def m_soil(name='soil',dist=.06,lift=1.):
+    s=NT(name); p=s.pos(); z=s.sep(p)[2]
     a=s.img(T('brown_mud_dry','diff'),p,1/2.2); b=s.img(T('farm_soil','diff'),p,1/1.7)
     n=s.noise(p,.9,5,.6); c=s.mix(s.ss(n,.35,.65),a,b)
     c=s.mix(1.,c,(.70,.635,.56,1),'MULTIPLY'); c=s.mix(s.ss(s.noise(p,.45,4,.6),.48,.72,0,.45),c,s.mix(1.,c,(.52,.48,.45,1),'MULTIPLY'))
@@ -27,7 +27,8 @@ def m_soil():
     c=s.mix(s.attr('soil').outputs['Fac'],g,c)
     q=s.sep(p); sv=s.n('ShaderNodeCombineXYZ',{0:s.math('MULTIPLY',q[0],9.),1:s.math('MULTIPLY',q[1],9.),2:s.math('MULTIPLY',z,1.3)}).outputs[0]
     h=s.math('ADD',s.img(T('brown_mud_dry','disp'),p,1/2.2,True),s.math('MULTIPLY',s.noise(p,9,6,.65),.8)); h=s.math('ADD',h,s.math('MULTIPLY',s.noise(sv,1.,3,.6),s.ss(z,-.5,-.2,1.1,0.))); h=s.math('ADD',h,s.math('MULTIPLY',s.noise(p,55,4,.7),.38))
-    return s.out(s.bsdf(Base_Color=c,Roughness=.95,Normal=s.bump(h,1.,.06)))
+    if lift!=1.: c=s.mix(1.,c,(lift,lift*.97,lift*.93,1),'MULTIPLY')
+    return s.out(s.bsdf(Base_Color=c,Roughness=.95,Normal=s.bump(h,1.,dist)))
 def m_grass():
     s=NT('grass'); p=s.pos(); x,y,z=[q for q in s.sep(p)][:3]
     r=s.n('ShaderNodeObjectInfo').outputs['Random']; big=s.noise(p,.35,3); fine=s.attr('rnd').outputs['Fac']
@@ -50,7 +51,7 @@ def m_grass():
 def m_shell():
     s=NT('shell'); p=s.pos(); x,y,z=[q for q in s.sep(p)][:3]
     n=s.noise(p,2.2,5,.6); f=s.math('ADD',y,s.math('MULTIPLY',s.math('SUBTRACT',n,.5),1.6))
-    conc=s.img(T('concrete_floor_02','diff'),p,1/2.5); conc=s.mix(.55,conc,(.33,.325,.31,1))
+    conc=s.img(T('concrete_floor_02','diff'),p,1/2.5); conc=s.mix(.40,conc,(.33,.325,.31,1)); conc=s.mix(s.ss(s.noise(p,.8,5,.65),.42,.68,0,.45),conc,s.mix(1.,conc,(.70,.69,.67,1),'MULTIPLY')); nz=s.sep(s.n('ShaderNodeNewGeometry').outputs['True Normal'])[2]; conc=s.mix(s.ss(s.math('ABSOLUTE',nz),.4,.7,.42,0.),conc,s.mix(1.,conc,(.45,.44,.43,1),'MULTIPLY'))
     wet=s.ss(f,drv(s,'conc'),s.math('ADD',D['conc'][-1],3.2)); conc=s.mix(wet,s.mix(1.,conc,(.50,.49,.47,1),'MULTIPLY'),conc)
     # pebble plaster, tinted by the water above it
     pl=s.mix(s.noise(p,160,2,.7),(.42,.55,.58,1),(.60,.72,.73,1)); pl=s.mix(s.ss(n,.3,.7,0,.18),pl,(.45,.58,.62,1))
@@ -70,7 +71,7 @@ def m_shell():
     pf=s.ss(f,s.math('SUBTRACT',drv(s,'plast',99.),.25),D['plast'][-1]); c=s.mix(pf,conc,pw)
     h=s.math('ADD',s.noise(p,30,5,.7),s.math('MULTIPLY',s.noise(p,5,3),1.4)); bs=s.math('SUBTRACT',.75,s.math('MULTIPLY',pf,.65))
     b=s.bsdf(Base_Color=c,Roughness=s.mix(s.math('MULTIPLY',wet,s.math('SUBTRACT',1,pf)),(.42,)*3+(1,),(.85,)*3+(1,)),Normal=s.bump(h,bs,.03))
-    fv=s.math('ADD',s.math('SUBTRACT',y,s.math('MULTIPLY',z,.55)),s.math('ADD',s.math('MULTIPLY',s.math('SUBTRACT',s.noise(p,.7,1,.4),.5),.9),s.math('MULTIPLY',s.math('SUBTRACT',s.noise(p,6,2,.5),.5),.10))); vis=s.math('GREATER_THAN',fv,s.math('ADD',D['conc'][-1],0.)); return s.out(s.n('ShaderNodeMixShader',{0:vis,1:s.n('ShaderNodeBsdfTransparent'),2:b}))
+    return s.out(s.n('ShaderNodeMixShader',{0:s.math('GREATER_THAN',s.attr('pour').outputs['Fac'],.02),1:s.n('ShaderNodeBsdfTransparent'),2:b}))
 def m_water(name='water',tint=(.93,.985,1,1),sc_=1.,foam=False):
     s=NT(name); p=s.pos(); ti=drv(s,'time'); w=s.math('MULTIPLY',ti,.55)
     h=s.math('ADD',s.noise(p,1.5*sc_,3,.5,w),s.math('MULTIPLY',s.noise(p,6.5*sc_,3,.55,s.math('MULTIPLY',ti,1.1)),.42)); h=s.math('ADD',h,s.math('MULTIPLY',s.noise(p,19*sc_,2,.5,s.math('MULTIPLY',ti,1.8)),.10))
@@ -102,7 +103,7 @@ def m_mosaic():
     return s.out(s.bsdf(Base_Color=b.outputs[0],Roughness=.12,Normal=s.bump(b.outputs[1],-.4,.003)))
 def m_glass():
     s=NT('pane'); f=s.n('ShaderNodeFresnel',{'IOR':1.5}); return s.out(s.n('ShaderNodeMixShader',{0:s.math('ADD',f,.03),1:s.n('ShaderNodeBsdfTransparent',{0:(.86,.9,.9,1)}),2:s.n('ShaderNodeBsdfAnisotropic',{'Roughness':0.})}))
-M=dict(soil=m_soil(),grass=m_grass(),shell=m_shell(),water=m_water(),fall=m_fall(),foam=m_foam(),mosaic=m_mosaic(),glass=m_glass(),
+M=dict(soil=m_soil(),clod=m_soil('clod',.006,1.35),grass=m_grass(),shell=m_shell(),water=m_water(),fall=m_fall(),foam=m_foam(),mosaic=m_mosaic(),glass=m_glass(),
  paver=pbr('paver','rough_concrete',2.4,tint=(1,.93,.83,1),bump=.35,dist=.006,var=.2,sat=.7,val=.84,rough=.8,dirt=.22),
  coping=pbr('coping','rough_concrete',1.6,tint=(1,.97,.92,1),bump=.3,dist=.004,var=.1,sat=.5,val=1.0,rough=.75,dirt=.12),
  ledger=pbr('ledger','stone_tiles_02',1.3,tint=(1.0,.93,.84,1),bump=.8,dist=.02,var=.5,sat=.9,val=1.15),
@@ -143,12 +144,22 @@ T_STRIP=lambda y: 2.05+(9-y)/16*.75
 def pile_t(y): return 3.0+np.clip(5.5-y,0,9.7)/9.3*1.9
 def sod_t(y): return 10.5+(7.4-y)/11.6*1.0
 _pz=np.clip((gx+7.42)/.10,0,1)*np.clip((-5.25-gx+.12*N2)/.10,0,1)*np.clip((gy+4.2+.25*N2)/.2,0,1)*np.clip((7.4-gy+.25*N1)/.2,0,1)
+TS=[((-6.0,8.05),(-3.2,8.05),.34),((-3.2,8.3),(-3.2,-5.5),.30),((-3.39,7.15),(3.02,7.15),.13),((3.02,7.15),(3.02,-2.2),.13),((-3.3,-5.45),(1.35,-5.45),.13)]+[((-3.2,y),(-2.6,y),.11) for y in(-3.0,-3.9,-1.7,-2.35,.9)]+[((x,7.15),(x,5.5),.11) for x in(.55,1.65)]+[((3.02,y),(2.6,y),.10) for y in(-2.2,-.1,2.0)]
+_tr=np.zeros(len(G)); _tb=np.zeros(len(G)); _tw=.035*vnoise(gx,gy,8.,41)
+for a_,b_,w_ in TS:
+    a_,b_=np.array(a_),np.array(b_); u_=np.clip(((G-a_)@(b_-a_))/((b_-a_)@(b_-a_)),0,1); d_=np.linalg.norm(G-a_-u_[:,None]*(b_-a_),axis=1)+_tw
+    _tr=np.maximum(_tr,1-ease((d_-w_)/.09)); _tb=np.maximum(_tb,np.exp(-((d_-w_-.24)/.13)**2)*(w_>.12))
+_tb=_tb*(1-_tr)*(~hole)*np.clip(1+1.1*N2,.2,2)
+TRENCH=lambda y: 4.75+(8.3-y)/14*.45
+N5=vnoise(gx,gy,13.,42); N6=vnoise(gx,gy,24.,43); RV=np.random.RandomState(44).rand(len(G))-.5
 def ground(t):
-    s=ease((t-T_STRIP(gy)-N3*.12+.02-.03*N2)/.07)*site
+    s=ease((t-T_STRIP(gy)-N3*.12+.02-.03*N2)/.07)*site; bare=ease((t-T_STRIP(gy)-N3*.12+.17)/.05)*site
     z=-.075*s+ s*(.022*N2+.03*N1); z=z-TRK*s*S(t,2.15,2.6)*(.035+.014*TRD)
     p=np.clip((t-2.95-(PY1-gy)/9.7*1.35-N1*.10)/.75,0,1); p=p+.035*np.sin(p*18+N2*1.5)*np.sin(np.pi*p); p=np.clip(p,0,1)
-    rough=(1-np.clip((t-4.6)/.5,0,1))*.75+.25
-    z=z+hx*p*(target)+hole*np.clip(p*4,0,1)*N2*.07*rough
+    rough=(1-np.clip((t-4.6)/.5,0,1))*.75+.25; q=1-S(t,4.3,4.9)
+    e2=eo+q*(.10*N2+.05*N5)-.06*q; w2=.12+.34*q; hx2=np.clip((PX+e2-np.abs(gx))/w2,0,1)*np.clip((gy-PY0+e2)/w2,0,1)*np.clip((PY1+e2-gy)/w2,0,1)
+    k=np.clip(p*4,0,1); z=z+(hx2*q+hx*(1-q))*p*target+hole*k*(N2*.07+q*(.055*N5+.030*N6+.022*RV))*rough+s*(~hole)*(.010*N5+.006*RV)*(1-S(t,9.4,10.2))
+    tq=ease((t-TRENCH(gy))/.14)*(1-ease((t-7.55-(8.3-gy)/14*.45)/.16)); z=z-(~hole)*_tr*tq*(.165+.012*N5)+_tb*tq*(.055+.02*N5)
     # crumbled rim
     rim=np.exp(-((np.maximum(np.abs(gx)-PX-.3,np.maximum(PY0-.3-gy,gy-PY1-.3)))/.16)**2)*(~hole)
     z=z+rim*np.clip(p*3,0,1)*(.05+.05*N2)*(1-S(t,7.2,7.9))
@@ -156,7 +167,7 @@ def ground(t):
     v=S(t,3.0,4.9)*(1-S(t,5.1,6.2)); front=lerp(5.5,-3.8,float(np.clip((t-3.0)/1.9,0,1)))
     b=np.exp(-((gx+6.45)/.62)**2)*ease((gy-front)/1.6)*ease((7.2-gy)/1.4)*1.35*(1+.22*N1+.12*N2)*v
     z=np.where(b>.03,np.maximum(z,b),z)
-    soil=np.clip(s+(b>.03)+_pz*ease((t-pile_t(gy)-.05*N2)/.12)*(1-ease((t-sod_t(gy))/.1)),0,1)
+    soil=np.clip(bare+(b>.03)+(_tr>.02)*(t>4.7)*(1-ease((t-sod_t(gy))/.1))+_pz*ease((t-pile_t(gy)-.05*N2)/.12)*(1-ease((t-sod_t(gy))/.1)),0,1)
     # finished: backfill under paving, planting bed raised with mulch
     f=S(t,7.8,8.5); z=np.where(deck&~hole,z*(1-f)-.115*f,z); z=np.where(bed,z+.05*S(t,9.6,10.2),z)
     gnd.data.vertices.foreach_set('co',np.c_[G,z].astype('f').ravel()); so.data.foreach_set('value',soil.astype('f')); gnd.data.update()
@@ -201,7 +212,7 @@ gi=cKDTree(G).query(LD)[1]; ln3=N3[gi]
 def lawn(t,gz):
     ts=T_STRIP(LD[:,1])+ln3*.12+(LJ-.5)*.035+.025*vnoise(LD[:,0],LD[:,1],6.,31); s=np.where(kd,1.,(t<ts)*1.); s=np.where(kd&(gz[gi]>.05),0,s)
     lost=kd&(LD[:,0]<-5.25)&(LD[:,0]>-7.42)&(t>pile_t(LD[:,1])+(LJ-.5)*.08)&(LD[:,1]+.25*vnoise(LD[:,0],LD[:,1],6.,31)>-4.2)&(LD[:,1]+.25*vnoise(LD[:,0],LD[:,1],6.,31)<7.4); back=t-sod_t(LT[:,1]); s=np.where(lost,np.where(back>0,ease(back/.12),0),s)
-    lawnD.data.attributes['sz'].data.foreach_set('value',(s*LG).astype('f')); lawnD.data.update()
+    tg=kd&(_tr[gi]>.05)&(t>TRENCH(LD[:,1])); s=np.where(tg,np.where(t>sod_t(LT[:,1]),ease((t-sod_t(LT[:,1]))/.12),0),s); lawnD.data.attributes['sz'].data.foreach_set('value',(s*LG).astype('f')); lawnD.data.update()
 # ================= CLODS, STONES, LEAVES
 def scatter_col(name,n,mk):
     c=bpy.data.collections.new(name)
@@ -210,12 +221,12 @@ def scatter_col(name,n,mk):
 def mk_clod(k):
     bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=2,radius=1); r=np.random.RandomState(300+k); ax=r.uniform(.6,1.15,3)*[1,1,.7]; ph_=r.rand(9)*6
     for v in bm.verts: q=v.co.copy(); d=1+.22*math.sin(3.1*q.x+ph_[0])*math.sin(2.7*q.y+ph_[1])+.16*math.sin(5*q.z+ph_[2]+3*q.x)+r.uniform(-.09,.09); v.co=(q.x*ax[0]*d,q.y*ax[1]*d,q.z*ax[2]*d)
-    me=bpy.data.meshes.new(f'clod{k}'); bm.to_mesh(me); bm.free(); a=me.attributes.new('soil','FLOAT','POINT'); a.data.foreach_set('value',np.ones(len(me.vertices),'f')); me.materials.append(M['soil']); return bpy.data.objects.new(f'clod{k}',me)
+    me=bpy.data.meshes.new(f'clod{k}'); bm.to_mesh(me); bm.free(); a=me.attributes.new('soil','FLOAT','POINT'); a.data.foreach_set('value',np.ones(len(me.vertices),'f')); me.materials.append(M['clod']); return bpy.data.objects.new(f'clod{k}',me)
 def mk_leaf(k):
     r=np.random.RandomState(400+k); me=bpy.data.meshes.new(f'lf{k}'); w_=r.uniform(.25,.45); me.from_pydata([(-1,0,0),(-.3,w_,.12),(.5,w_*.7,.05),(1,0,.2),(.5,-w_*.7,.08),(-.3,-w_,.1),(0,0,-.05)],[],[(0,1,6),(1,2,6),(2,3,6),(3,4,6),(4,5,6),(5,0,6)]); me.materials.append(M['leaf']); return bpy.data.objects.new(f'lf{k}',me)
 _g=gcol; r7=np.random.RandomState(77)
-gcol=scatter_col('clods',7,mk_clod); n=9000; CP_=np.c_[r7.uniform(-5.3,4.9,n),r7.uniform(-6.7,9.9,n)]; 
-hd=np.maximum(np.abs(CP_[:,0])-PX-.3,np.maximum(PY0-.3-CP_[:,1],CP_[:,1]-PY1-.3)); _k=(hd>0)|(r7.rand(len(hd))<.4); CP_=CP_[_k]; hd=np.maximum(hd[_k],.25); CZ=np.clip(r7.lognormal(-4.75,.72,len(CP_))*(1+1.2*np.exp(-hd/.35)),.004,.06)
+gcol=scatter_col('clods',7,mk_clod); n=16000; CP_=np.c_[r7.uniform(-5.3,4.9,n),r7.uniform(-6.7,9.9,n)]; 
+hd=np.maximum(np.abs(CP_[:,0])-PX-.3,np.maximum(PY0-.3-CP_[:,1],CP_[:,1]-PY1-.3)); _k=(hd>0)|(r7.rand(len(hd))<.75); CP_=CP_[_k]; hd=np.maximum(hd[_k],.25); CZ=np.clip(r7.lognormal(-4.95,.80,len(CP_))*(1+1.2*np.exp(-hd/.35)),.004,.06)
 clods=lawn_obj('clodsO',np.c_[CP_,np.zeros(len(CP_))]); ci_=cKDTree(G).query(CP_)[1]
 gcol=scatter_col('leaves',4,mk_leaf); LV=np.c_[r7.uniform(-7.3,7.3,260),r7.uniform(-17,12,260),r7.uniform(.03,.05,260)]; leaves=lawn_obj('leavesO',LV); leaves.data.attributes['sz'].data.foreach_set('value',r7.uniform(.014,.03,260).astype('f')); gcol=_g
 LVs=r7.uniform(.014,.03,260)
@@ -253,8 +264,9 @@ def run(P,t0,t1,r_=.032,fit=True):
             pv.add(cyl(tuple(p),tuple(q),r_,12),t,.12,.16); c_=q-u*.05; e_=q+u*(.05 if k<n_-1 else .036)
             pv.add(cyl(tuple(c_),tuple(e_),r_*1.32,12),t+.03,.12,.16)
         d0+=l
+_rs0=rs.get_state()
 fz=lambda y: float(floorz(y))
-Zp=-.035; XL=[-3.0,-3.13,-3.26,-3.39]; YP=[7.75,7.95,8.15,8.35]; PADX=-5.95; R0=-2.53
+Zp=-.175; XL=[-3.0,-3.13,-3.26,-3.39]; YP=[7.75,7.95,8.15,8.35]; PADX=-5.95; R0=-2.53
 def home(i): return [(PADX,YP[i],Zp),(XL[i],YP[i],Zp)]
 DR=[(0,-3.6),(0,-2.4)]
 run([(0,-3.6,fz(-3.6)-.15),(0,-2.4,fz(-2.4)-.15)],5.42,5.5); run([(0,-3.0,fz(-3.0)-.15),(R0,-3.0,fz(-3.0)-.15),(R0,-3.0,Zp),(XL[0],-3.0,Zp)],5.46,5.75); run(home(0)+[(XL[0],-3.0,Zp)],5.3,5.72)
@@ -264,12 +276,12 @@ run(home(2)+[(XL[2],-5.45,Zp),(1.3,-5.45,Zp)],5.42,6.12)
 for y in(-2.35,.9): run([(XL[2],y,Zp),(R0,y,Zp),(R0,y,-.5)],5.85,6.0,.026)
 for x in(-1.3,1.3): run([(x,-5.45,Zp),(x,-5.13,Zp),(x,-5.13,-.5)],6.05,6.2,.026)
 run([(PADX,YP[3],Zp),(XL[3],YP[3],Zp),(XL[3],7.15,Zp),(3.02,7.15,Zp),(3.02,-2.2,Zp)],5.48,6.3)
-for y in(-2.2,-.1,2.0): run([(3.02,y,Zp),(3.02,y,.22)],6.1,6.25,.026)
+for y in(-2.2,-.1,2.0): run([(3.02,y,Zp),(2.66,y,Zp),(2.66,y,.22)],6.1,6.25,.026)
 for x in(.55,1.65): run([(x,7.15,Zp),(x,5.5,Zp),(x,5.5,.16)],6.05,6.25,.026)
 eq=staged('skim','pvc2'); eqd=staged('eqdark','frame'); eqc=staged('eqpad','cap'); lid=staged('lid','lidm')
 for x,y in DR: eq.add(cyl((x,y,fz(y)-.2),(x,y,fz(y)-.012),.115,24),5.4,.15,.2); eqd.add(cyl((x,y,fz(y)-.01),(x,y,fz(y)+.018),.125,28),10.3,.12,.05)
 for y in SK:
-    eq.add(box((-2.72,y,-.21),(.24,.28,.30),.02),5.75,.15,.2); eqd.add(box((-2.385,y,-.10),(.016,.24,.15),.004),10.35,.12,-1)      # skimmer body, then its mouth at the waterline
+    eq.add(box((-2.72,y,-.275),(.24,.28,.30),.02),5.75,.15,.2); eqd.add(box((-2.385,y,-.10),(.016,.24,.15),.004),10.35,.12,-1)      # skimmer body, then its mouth at the waterline
     lid.add(cyl((-2.86,y,-.03),(-2.86,y,.004),.11,32),10.3,.12,.05)
 for y in(-2.35,.9): eq.add(cyl((-2.42,y,-.5),(-2.375,y,-.5),.045,20),10.35,.12,-1)
 # pad, pump, filter, heater, valves
@@ -288,32 +300,40 @@ eqrun([(-6.22,8.30,T0+.37),(-6.22,8.30,T0+.62),(-6.50,8.30,T0+.62),(-6.50,8.95,T
 eqrun([(-6.46,7.60,T0+.30),(-6.12,7.60,T0+.30),(-6.12,YP[3],T0+.44),(PADX,YP[3],T0+.44),(PADX,YP[3],T0+.30)],ta+.46); eqrun([(-6.12,YP[2],T0+.41),(PADX,YP[2],T0+.41),(PADX,YP[2],T0+.30)],ta+.48)
 for q_ in(eq,eqd,eqc,g,lid): q_.build()
 pv.build(True)
+rs.set_state(_rs0); rs.rand(836)
 # ================= SHELL
-def quad(o,u,v,st=.12):
+def quad(o,u,v,st=.06):
     o,u,v=map(np.array,(o,u,v)); nu=max(1,int(np.linalg.norm(u)/st)); nv=max(1,int(np.linalg.norm(v)/st)); a,b=np.meshgrid(np.linspace(0,1,nu+1),np.linspace(0,1,nv+1)); P=o+a.reshape(-1,1)*u+b.reshape(-1,1)*v
     i=np.arange(nv*(nu+1)).reshape(-1,nu+1)[:,:-1].ravel(); return P,np.stack([i,i+1,i+nu+2,i+nu+1],1)
-SV=[];SQ=[];nv=0
-def aq(*a):
+SV=[];SQ=[];SD=[];SB=[];nv=0
+def aq(*a,d=(0,0,-.27),b=0):
     global nv
-    P,q=quad(*a); SV.append(P); SQ.append(q+nv); nv+=len(P)
+    P,q=quad(*a); SV.append(P); SD.append(np.tile(d,(len(P),1))); SB.append(np.full(len(P),b)); SQ.append(q+nv); nv+=len(P)
 ys=[PY0,-1.5,1.5,PY1]
 for a,b in zip(ys[:-1],ys[1:]): aq((-PX,a,floorz(a)),(2*PX,0,0),(0,b-a,floorz(b)-floorz(a)))
-aq((PX,PY0,-2),(0,PY1-PY0,0),(0,0,1.97)); aq((-PX,PY1,-2),(0,PY0-PY1,0),(0,0,1.97)); aq((-PX,PY0,-2),(2*PX,0,0),(0,0,1.97)); aq((PX,PY1,-2),(-2*PX,0,0),(0,0,1.97))
+aq((PX,PY0,-2),(0,PY1-PY0,0),(0,0,1.97),d=(.27,0,0)); aq((-PX,PY1,-2),(0,PY0-PY1,0),(0,0,1.97),d=(-.27,0,0)); aq((-PX,PY0,-2),(2*PX,0,0),(0,0,1.97),d=(0,-.27,0)); aq((PX,PY1,-2),(-2*PX,0,0),(0,0,1.97),d=(0,.27,0))
 def bench(x0,x1,y0,y1,z):
-    aq((x0,y0,z),(x1-x0,0,0),(0,y1-y0,0)); aq((x1,y0,-1.6),(0,y1-y0,0),(0,0,z+1.6)); aq((x0,y0,-1.6),(x1-x0,0,0),(0,0,z+1.6))
+    aq((x0,y0,z),(x1-x0,0,0),(0,y1-y0,0),b=1); aq((x1,y0,-1.6),(0,y1-y0,0),(0,0,z+1.6),b=1); aq((x0,y0,-1.6),(x1-x0,0,0),(0,0,z+1.6),b=1)
 bench(-PX,-.75,1.3,PY1,-.36); bench(-PX,-.35,.9,PY1,-.66); bench(-PX,.05,.5,PY1,-.95)     # sun shelf and steps
 for a,b in(((-PX-.36,PY0-.36,-.03),(2*PX+.72,.36)),((-PX-.36,PY1,-.03),(2*PX+.72,.36)),((-PX-.36,PY0,-.03),(.36,PY1-PY0)),((PX,PY0,-.03),(.36,PY1-PY0))): aq(a,(b[0],0,0),(0,b[1],0))
 shell=fastmesh('shell',np.vstack(SV),np.vstack(SQ),M['shell'],False)
+SV=np.vstack(SV); SD=np.vstack(SD); SB=np.concatenate(SB)>0; pa=shell.data.attributes.new('pour','FLOAT','POINT')
+SF=SV[:,1]-.45*SV[:,2]+.42*vnoise(SV[:,0]+.6*SV[:,2],SV[:,1],1.5,21)+.13*vnoise(SV[:,0]+SV[:,2],SV[:,1]-SV[:,2],6.,22); SL=vnoise(SV[:,0]+SV[:,2],SV[:,1]+.7*SV[:,2],9.,23)
+def pour(front):
+    '''shotcrete builds up through the steel: the wet edge starts behind the bars and swells to full thickness'''
+    q=np.clip((SF-front)/.85,0,1); e=1-(1-q)**2.2; V=SV+SD*(1-e)[:,None]
+    V[SB,2]=np.minimum(SV[SB,2],lerp(floorz(SV[SB,1])-.27,SV[SB,2],e[SB])); V+=np.where(np.abs(SD)>0,1,0)*(SL*.055*np.sin(np.pi*e))[:,None]
+    shell.data.vertices.foreach_set('co',V.astype('f').ravel()); pa.data.foreach_set('value',q.astype('f')); shell.data.update()
 # waterline tile (thin plates)
 tl=staged('tile','mosaic')
 for i in range(31):
     y=PY1-(i+.5)*.297
-    for sx in(-1,1): tl.add(box((sx*(PX-.006),y,-.13),(.014,.297,.2),.001),8.35+i*.018,.15,.12)
+    for sx in(-1,1): tl.add(box((sx*(PX-.006),y,-.13),(.014,.297,.2),.001),8.35+i*.018,.10,-1)
 for (x1_,y0_,z_) in((-.75,1.3,-.36),(-.35,.9,-.66),(.05,.5,-.95)):
-    tl.add(box((x1_-.03,(y0_+PY1)/2,z_+.003),(.075,PY1-y0_,.012),.001),9.0,.2,.1); tl.add(box(((x1_-PX)/2,y0_+.03,z_+.003),(x1_+PX,.075,.012),.001),9.0,.2,.1)
+    tl.add(box((x1_-.03,(y0_+PY1)/2,z_+.003),(.075,PY1-y0_,.012),.001),9.0,.2,-1); tl.add(box(((x1_-PX)/2,y0_+.03,z_+.003),(x1_+PX,.075,.012),.001),9.0,.2,-1)
 for i in range(16):
     x=-PX+(i+.5)*.3
-    for y in(PY1-.006,PY0+.006): tl.add(box((x,y,-.13),(.3,.014,.2),.001),8.35+(0 if y>0 else .5)+i*.012,.15,.12)
+    for y in(PY1-.006,PY0+.006): tl.add(box((x,y,-.13),(.3,.014,.2),.001),8.35+(0 if y>0 else .5)+i*.012,.10,-1)
 # ================= COPING, SPA, WALL, DECK
 cp=staged('coping','coping'); cw=.36
 for i in range(16):
@@ -380,7 +400,7 @@ while yy>-6.8:
             if q-p>.03 and s2-r>.03: dk.add(box(((p+q)/2,(r+s2)/2,-.025),(q-p-.006,s2-r-.006,.05),.004),t0,.14,.08)
     yy-=h; row+=1
 dk.build()
-sand=mesh('sandbed',[(-5.4,-6.8,-.062),(-PX-.2,-6.8,-.062),(-PX-.2,9.9,-.062),(-5.4,9.9,-.062),(2.9,-6.8,-.062),(2.9,PY0-.2,-.062),(-PX-.2,PY0-.2,-.062),(2.9,9.9,-.062),(2.9,PY1+.2,-.062),(-PX-.2,PY1+.2,-.062)],[(0,1,2,3),(1,4,5,6),(9,8,7,2)],pbr('sand','gravel_floor',1.2,coord='pos',val=.62,sat=.55,bump=.9,dist=.02))
+sand=mesh('sandbed',[(-5.4,-6.8,-.062),(-PX-.2,-6.8,-.062),(-PX-.2,9.9,-.062),(-5.4,9.9,-.062),(2.9,-6.8,-.062),(2.9,PY0-.2,-.062),(-PX-.2,PY0-.2,-.062),(2.9,9.9,-.062),(2.9,PY1+.2,-.062),(-PX-.2,PY1+.2,-.062)],[(0,1,2,3),(1,4,5,6),(9,8,7,2)],pbr('sand','gravel_floor',1.2,coord='pos',val=.62,sat=.38,bump=1.,dist=.03,dirt=.45))
 # gravel is spread from the house towards the lawn with a ragged, scattered edge
 def spread(m,op='GREATER_THAN'):
     t=m.node_tree; N=t.nodes.new; o=next(n for n in t.nodes if n.type=='OUTPUT_MATERIAL'); sh=o.inputs[0].links[0].from_socket
@@ -394,7 +414,7 @@ def spread(m,op='GREATER_THAN'):
     def nz(sc,d):
         n=N('ShaderNodeTexNoise'); t.links.new(P,n.inputs['Vector']); n.inputs['Scale'].default_value=sc; n.inputs['Detail'].default_value=d; return M('SUBTRACT',n.outputs[0],.5)
     f=N('ShaderNodeValue'); f.outputs[0].default_value=-9
-    e=M('ADD',y.outputs[1],M('ADD',M('MULTIPLY',nz(.9,3),3.2),M('MULTIPLY',nz(45,2),2.6)))
+    e=M('ADD',y.outputs[1],M('ADD',M('MULTIPLY',nz(.6,2),1.7),M('MULTIPLY',nz(60,1),1.5)))
     mx=N('ShaderNodeMixShader'); t.links.new(M(op,e,f.outputs[0]),mx.inputs[0]); t.links.new(N('ShaderNodeBsdfTransparent').outputs[0],mx.inputs[1]); t.links.new(sh,mx.inputs[2]); t.links.new(mx.outputs[0],o.inputs[0]); return f
 SANDF=spread(sand.data.materials[0]); PIPEF=spread(pv.o.data.materials[0],'LESS_THAN')  # pipes vanish under the gravel as it reaches them
 pt=staged('patio','cap'); [pt.add(box((-5.4+(i+.5)*2.2,10.0+(j+.5)*1.3,-.005),(2.194,1.294,.07),.006)) for i in range(4) for j in range(2)]; pt.build()
@@ -644,7 +664,7 @@ FILL=(10.45,12.0)
 def update(t):
     camera(t); z=ground(t); lawn(t,z); clod(t,z); excav(t)
     setv('line',max(-.01,(t-.9)/1.0)); setv('time',t)
-    setv('conc',lerp(PY1+1.9,PY0-1.6,np.clip((t-6.35)/1.25,0,1)) if t>6.3 else 99); shell.hide_render=bool(t<6.3)
+    setv('conc',lerp(PY1+1.9,PY0-1.6,np.clip((t-6.35)/1.25,0,1)) if t>6.3 else 99); shell.hide_render=bool(t<6.3); pour(lerp(PY1+1.9,PY0-1.8,np.clip((t-6.35)/1.25,0,1)) if t>6.3 else 99)
     setv('plast',lerp(PY1+1.4,PY0-1.4,np.clip((t-9.6)/.8,0,1)) if t>9.55 else 99)
     p=np.clip((t-FILL[0])/(FILL[1]-FILL[0]),0,1); wz=lerp(-2.0,WATER,p**.8); wat.location.z=wz; wat.hide_render=bool(p<=0); setv('water',wz if p>0 else -9); setv('wdist',lerp(.06,.028,S(t,11.5,13)))
     setv('caust',.70*(1-.80*S(t,11.9,13.8)))
