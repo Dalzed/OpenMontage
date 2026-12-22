@@ -1,0 +1,42 @@
+birds0 | Morning Birds from Balcony | 54.0s | freesound.org/s/817016 | CC0
+birds1 | Suburban morning with dog bark and birdsong, Brisbane Australia | 73.3s | freesound.org/s/758868 | CC0
+birds2 | Suburb Ambience, crows and other birds.wav | 67.1s | freesound.org/s/625739 | CC0
+excavator0 | BULLDOZER EXCAVATOR Working.wav | 50.9s | freesound.org/s/528629 | CC0
+excavator1 | engine5.wav | 67.4s | freesound.org/s/234283 | CC0
+excavator2 | Japan_Matsudo_5thFloor_AsphaltTruck.wav | 51.0s | freesound.org/s/365263 | CC0
+gravel0 | Shovel in dirt (calm).wav | 22.2s | freesound.org/s/707536 | CC0
+gravel1 | Digging with shovel.m4a | 18.1s | freesound.org/s/558413 | CC0
+gravel2 | Shovel in dirt (angry).wav | 10.4s | freesound.org/s/707535 | CC0
+stone none 32165
+rebar0 | Browsing clothes, clanking clothes hangers | 47.3s | freesound.org/s/241469 | CC0
+rebar1 | Best Sliding metal against Pipe.wav | 7.0s | freesound.org/s/415147 | CC0
+rebar2 | G31-18-Metal Door Clanking.wav | 25.7s | freesound.org/s/438456 | CC0
+waterfill0 | Pollos acuáticos.wav | 23.1s | freesound.org/s/82102 | CC0
+waterfill1 | Washing_Machine_Filling_Up_02.flac | 53.3s | freesound.org/s/616297 | CC0
+waterfill2 | Elm Cir 6_2MOISES M WATERING POOL.wav | 5.5s | freesound.org/s/540007 | CC0
+waterfall none 32197
+concrete none 32173
+crickets0 | Burning Bush | 30.0s | freesound.org/s/615441 | CC0
+crickets1 | Crickets, Bells, and Leaves - Whispers of Summer Twilight | 78.5s | freesound.org/s/861408 | CC0
+crickets2 | water-wind-crickets.aif | 52.1s | freesound.org/s/124425 | CC0
+stone0 | SFXstacking-Ext_Stacking bricks_Kaylin_OwSfx | 10.0s | freesound.org/s/707987 | CC0
+stone1 | Bricks-Shifting | 10.7s | freesound.org/s/843348 | CC0
+stone2 | Brick Stacking.wav | 18.9s | freesound.org/s/595036 | CC0
+tile0 | Stone slab.wav | 10.0s | freesound.org/s/593489 | CC0
+tile1 | Heavy stone door opens 2 | 14.4s | freesound.org/s/578491 | CC0
+tile2 | Heavy Stone Scraping, Being Dragged | 27.8s | freesound.org/s/738784 | CC0
+waterfall0 | Fountain_2.wav | 60.9s | freesound.org/s/169254 | CC0
+waterfall1 | Fountain_3.wav | 60.5s | freesound.org/s/169253 | CC0
+waterfall2 | Fountain Babbling | 28.8s | freesound.org/s/738777 | CC0
+pour0 | pouring_water.mp3 | 3.1s | freesound.org/s/164050 | CC0
+pour1 | bottle-glugs.wav | 19.0s | freesound.org/s/553954 | CC0
+pour2 | Serving Ice Cubes.wav | 9.2s | freesound.org/s/241882 | CC0
+spray0 | Spraying Noise | 17.0s | freesound.org/s/852533 | CC0
+spray1 | air fryer.wav | 58.0s | freesound.org/s/551962 | CC0
+spray2 | Hidrolavadora.wav | 4.0s | freesound.org/s/532823 | CC0
+thud0 | skateboard_ride.wav | 27.3s | freesound.org/s/398883 | CC0
+thud1 | Rain - Courtyard | 71.5s | freesound.org/s/734972 | CC0
+thud2 | Building Site Work 3 Diggers on building site, trucks, digging up pavement | 78.2s | freesound.org/s/786110 | CC0
+scrape0 | Dragging a body across a concrete floor 2 | 35.4s | freesound.org/s/578493 | CC0
+scrape1 | kettlebell concrete drag metal rock stone earth.wav | 48.9s | freesound.org/s/545562 | CC0
+scrape2 | Metal Chair Drags 01 | 36.2s | freesound.org/s/753535 | CC0
