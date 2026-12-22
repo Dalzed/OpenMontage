@@ -140,6 +140,9 @@ eo=.25+.05*N2; hx=np.clip((PX+eo-np.abs(gx))/.12,0,1)*np.clip((gy-PY0+eo)/.12,0,
 TRK=(np.exp(-((np.abs(gx+4.05)-.8)/.20)**4)*(gy<4.2)); TRD=np.sign(np.sin(gy*2*np.pi/.2))
 target=(floorz(gy)-.24)
 T_STRIP=lambda y: 2.05+(9-y)/16*.75
+def pile_t(y): return 3.0+np.clip(5.5-y,0,9.7)/9.3*1.9
+def sod_t(y): return 10.5+(7.4-y)/11.6*1.0
+_pz=np.clip((gx+7.42)/.10,0,1)*np.clip((-5.25-gx+.12*N2)/.10,0,1)*np.clip((gy+4.2+.25*N2)/.2,0,1)*np.clip((7.4-gy+.25*N1)/.2,0,1)
 def ground(t):
     s=ease((t-T_STRIP(gy)-N3*.12+.02-.03*N2)/.07)*site
     z=-.075*s+ s*(.022*N2+.03*N1); z=z-TRK*s*S(t,2.15,2.6)*(.035+.014*TRD)
@@ -153,7 +156,7 @@ def ground(t):
     v=S(t,3.0,4.9)*(1-S(t,5.1,6.2)); front=lerp(5.5,-3.8,float(np.clip((t-3.0)/1.9,0,1)))
     b=np.exp(-((gx+6.45)/.62)**2)*ease((gy-front)/1.6)*ease((7.2-gy)/1.4)*1.35*(1+.22*N1+.12*N2)*v
     z=np.where(b>.03,np.maximum(z,b),z)
-    soil=np.clip(s+(b>.03),0,1)
+    soil=np.clip(s+(b>.03)+_pz*ease((t-pile_t(gy)-.05*N2)/.12)*(1-ease((t-sod_t(gy))/.1)),0,1)
     # finished: backfill under paving, planting bed raised with mulch
     f=S(t,7.8,8.5); z=np.where(deck&~hole,z*(1-f)-.115*f,z); z=np.where(bed,z+.05*S(t,9.6,10.2),z)
     gnd.data.vertices.foreach_set('co',np.c_[G,z].astype('f').ravel()); so.data.foreach_set('value',soil.astype('f')); gnd.data.update()
@@ -197,7 +200,7 @@ from scipy.spatial import cKDTree
 gi=cKDTree(G).query(LD)[1]; ln3=N3[gi]
 def lawn(t,gz):
     ts=T_STRIP(LD[:,1])+ln3*.12+(LJ-.5)*.035+.025*vnoise(LD[:,0],LD[:,1],6.,31); s=np.where(kd,1.,(t<ts)*1.); s=np.where(kd&(gz[gi]>.05),0,s)
-    lost=kd&(LT[:,0]<-5.3)&(t>3.3)&(LT[:,1]>-4.2)&(LT[:,1]<7.4); back=t-(10.5+(7.4-LT[:,1])/11.6*1.0); s=np.where(lost,np.where(back>0,ease(back/.12),0),s)
+    lost=kd&(LD[:,0]<-5.25)&(LD[:,0]>-7.42)&(t>pile_t(LD[:,1])+(LJ-.5)*.08)&(LD[:,1]+.25*vnoise(LD[:,0],LD[:,1],6.,31)>-4.2)&(LD[:,1]+.25*vnoise(LD[:,0],LD[:,1],6.,31)<7.4); back=t-sod_t(LT[:,1]); s=np.where(lost,np.where(back>0,ease(back/.12),0),s)
     lawnD.data.attributes['sz'].data.foreach_set('value',(s*LG).astype('f')); lawnD.data.update()
 # ================= CLODS, STONES, LEAVES
 def scatter_col(name,n,mk):
